@@ -17,6 +17,7 @@ import androidx.annotation.*
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import com.google.android.gms.ads.AdSize
+import org.app.core.base.utils.px
 import java.io.FileNotFoundException
 
 fun Context?.isNetworkConnected(cb: (() -> Unit)? = null): Boolean {
@@ -121,6 +122,6 @@ fun Context.calculateBannerHeightBy(maxH: Int? = null) : AdSize {
     val density = outMetrics.density
     val adHeight = ((heightPixels / density) - 104).toInt() / 3
     val widthPixels: Int = outMetrics.widthPixels
-    val adWidth = (widthPixels / density).toInt() - 32
+    val adWidth = (widthPixels / density).toInt() - 32.px
     return AdSize.getInlineAdaptiveBannerAdSize(adWidth, maxH ?: adHeight)
 }

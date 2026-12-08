@@ -199,19 +199,19 @@ class ScreenAdsDelegate(
                 }
                 "full" -> {
                     card.layoutParams.width = ViewGroup.LayoutParams.MATCH_PARENT
-                    card.setMargins(0, 0)
+                    card.setMargins(0, 0, 0, 0)
                     card.radius = 0f
                     AdSize.FULL_BANNER
                 }
                 "inline" -> {
                     card.layoutParams.width = ViewGroup.LayoutParams.MATCH_PARENT
-                    card.setMargins(16.px, 16.px)
+                    card.setMargins(16.px, right = 16.px)
                     card.radius = 10.px.toFloat()
                     actv.calculateBannerHeightBy()
                 }
                 else -> {
                     card.layoutParams.width = ViewGroup.LayoutParams.MATCH_PARENT
-                    card.setMargins(0, 0)
+                    card.setMargins(0, 0, 0, 0)
                     card.radius = 0f
                     null
                 }

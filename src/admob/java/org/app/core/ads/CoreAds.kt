@@ -26,6 +26,7 @@ import com.facebook.appevents.AppEventsLogger
 import com.facebook.shimmer.Shimmer
 import com.facebook.shimmer.ShimmerFrameLayout
 import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.MobileAds
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.ktx.analytics
@@ -1505,8 +1506,23 @@ class CoreAds private constructor(
         if (event.isNotBlank()) analytics.logEvent(event, param)
     }
 
+    @Volatile
+    var adPaidListener: ((valueMicros: Long, currencyCode: String) -> Unit)? = null
+
+    internal fun dispatchAdPaid(value: AdValue) {
+        try {
+            adPaidListener?.invoke(value.valueMicros, value.currencyCode)
+        } catch (e: Exception) {
+            Timber.tag(TAG).w(e, "adPaidListener failed")
+        }
+    }
     fun logFbEvent(event: String, value: Double, param: Bundle? = null) {
-        if (event.isNotBlank()) fbLogger.logEvent(event, value, param)
+        if (event.isBlank()) return
+        try {
+            fbLogger.logEvent(event, value, param)
+        } catch (e: Exception) {
+            Timber.tag(FB_SDK_TAG).w(e, "logFbEvent($event) failed: Facebook SDK not initialized?")
+        }
     }
 
     private fun getProcessName(context: Context): String? {
@@ -1751,6 +1767,7 @@ class CoreAds private constructor(
 
     companion object {
         private const val TAG = "multiple_mediation"
+        private const val FB_SDK_TAG = "FBEvent"
 
         const val DEFAULT_MAX_RETRY_ATTEMPT = 1
 
