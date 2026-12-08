@@ -105,6 +105,7 @@ class AdapterNativeAds(
 
                 val params = Bundle()
                 params.putString(EVENT_PARAM_CURRENCY, "USD")
+                CoreAds.instance.dispatchAdPaid(adValue)
                 CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
             }
             
@@ -255,6 +256,7 @@ class AdapterNativeAds(
                 Timber.tag("NativeAdmob").i("$adId onPaidEventBackupId -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
                 val params = Bundle()
                 params.putString(EVENT_PARAM_CURRENCY, "USD")
+                CoreAds.instance.dispatchAdPaid(adValue)
                 CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
             }
 
