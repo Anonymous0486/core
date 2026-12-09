@@ -10,19 +10,15 @@ import android.util.Log
 import com.facebook.appevents.AppEventsConstants.EVENT_NAME_AD_IMPRESSION
 import com.facebook.appevents.AppEventsConstants.EVENT_PARAM_CURRENCY
 import com.google.android.gms.ads.*
-import org.app.core.ads.base.InterAds
-import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
-import org.app.core.ads.dialog.DialogAdsLoading
+import org.app.core.ads.base.InterAds
 import org.app.core.ads.openads.AdapterOpenAppManager
 import org.app.core.ads.remoteconfig.CoreRemoteConfig
 import org.app.core.ads.remoteconfig.config.BackupAds
 import org.app.core.ads.remoteconfig.type.BackupType
 import java.util.concurrent.LinkedBlockingQueue
+
 
 @SuppressLint("LogNotTimber")
 class AdapterInterstitialAds(context: Context,
@@ -200,8 +196,10 @@ class AdapterInterstitialAds(context: Context,
 
             val params = Bundle()
             params.putString(EVENT_PARAM_CURRENCY, "USD")
-            CoreAds.instance.dispatchAdPaid(adValue)
             CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
+
+            val loadedAdapterResponseInfo= ads?.responseInfo?.loadedAdapterResponseInfo
+            CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
         }
     }
 }

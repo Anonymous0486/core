@@ -19,6 +19,7 @@ import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.AdapterResponseInfo
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.OnPaidEventListener
 import org.app.core.ads.base.BannerAds
@@ -30,6 +31,7 @@ import org.app.core.ads.remoteconfig.type.BackupType
 import timber.log.Timber
 import java.util.UUID
 import java.util.concurrent.LinkedBlockingQueue
+
 
 @SuppressLint("LogNotTimber")
 class AdapterBannerAds(
@@ -148,9 +150,11 @@ class AdapterBannerAds(
             val value = (adValue.valueMicros / 1000000.0)
             Timber.tag("BannerAdmob").i("$adId onPaidEvent -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
             val params = Bundle()
-            params.putString(EVENT_PARAM_CURRENCY, "USD")
-            CoreAds.instance.dispatchAdPaid(adValue)
+            params.putString(EVENT_PARAM_CURRENCY, adValue.currencyCode)
             CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
+
+            val loadedAdapterResponseInfo = ads?.responseInfo?.loadedAdapterResponseInfo
+            CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
         }
     }
 
@@ -337,9 +341,11 @@ class AdapterBannerAds(
             val value = (adValue.valueMicros / 1000000.0)
             Timber.tag("BannerAdmob").i("$adId onPaidEventBackupId -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
             val params = Bundle()
-            params.putString(EVENT_PARAM_CURRENCY, "USD")
-            CoreAds.instance.dispatchAdPaid(adValue)
+            params.putString(EVENT_PARAM_CURRENCY, adValue.currencyCode)
             CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
+
+            val loadedAdapterResponseInfo = ads?.responseInfo?.loadedAdapterResponseInfo
+            CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
         }
 
         val adRequest = AdRequest.Builder()

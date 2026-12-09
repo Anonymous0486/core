@@ -622,9 +622,14 @@ class AdapterOpenAppManager private constructor() : LifecycleObserver,
             Timber.tag(TAG).i("$adId onPaidEvent -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
 
             val params = Bundle()
-            params.putString(EVENT_PARAM_CURRENCY, "USD")
-            CoreAds.instance.dispatchAdPaid(adValue)
+            params.putString(EVENT_PARAM_CURRENCY, adValue.currencyCode)
             CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
+
+            val loadedAdapterResponseInfo= if (appOpenAd != null)
+                appOpenAd?.responseInfo?.loadedAdapterResponseInfo
+            else
+                interstitialAd?.responseInfo?.loadedAdapterResponseInfo
+            CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
         }
     }
 

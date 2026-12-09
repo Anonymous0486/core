@@ -1507,11 +1507,11 @@ class CoreAds private constructor(
     }
 
     @Volatile
-    var adPaidListener: ((valueMicros: Long, currencyCode: String) -> Unit)? = null
+    var adPaidListener: ((valueMicros: Long, currencyCode: String, adSourceName: String) -> Unit)? = null
 
-    internal fun dispatchAdPaid(value: AdValue) {
+    internal fun dispatchAdPaid(value: AdValue, adSourceName: String) {
         try {
-            adPaidListener?.invoke(value.valueMicros, value.currencyCode)
+            adPaidListener?.invoke(value.valueMicros, value.currencyCode, adSourceName)
         } catch (e: Exception) {
             Timber.tag(TAG).w(e, "adPaidListener failed")
         }

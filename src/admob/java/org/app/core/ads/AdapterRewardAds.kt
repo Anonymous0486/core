@@ -111,9 +111,11 @@ class AdapterRewardAds(context: Context, adId: String, private val eventId: Stri
             Timber.tag(TAG).i("AdapterRewardAds onPaidEvent -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
 
             val params = Bundle()
-            params.putString(EVENT_PARAM_CURRENCY, "USD")
-            CoreAds.instance.dispatchAdPaid(adValue)
+            params.putString(EVENT_PARAM_CURRENCY, adValue.currencyCode)
             CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
+
+            val loadedAdapterResponseInfo= ads?.responseInfo?.loadedAdapterResponseInfo
+            CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
         }
     }
 }
