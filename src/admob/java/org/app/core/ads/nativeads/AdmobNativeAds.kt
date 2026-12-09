@@ -120,9 +120,11 @@ data class AdmobNativeAds(
                 val value = (adValue.valueMicros / 1000000.0)
                 Timber.tag(TAG).i("$adUnitId onPaidEvent -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
                 val params = Bundle()
-                params.putString(EVENT_PARAM_CURRENCY, "USD")
-                CoreAds.instance.dispatchAdPaid(adValue)
+                params.putString(EVENT_PARAM_CURRENCY, adValue.currencyCode)
                 CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
+
+                val loadedAdapterResponseInfo= nativeAd.responseInfo?.loadedAdapterResponseInfo
+                CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
             }
 
             _nativeAd = nativeAd
@@ -208,9 +210,11 @@ data class AdmobNativeAds(
                     val value = (adValue.valueMicros / 1000000.0)
                     Timber.tag(TAG).i("$backupId onPaidEvent backupId -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
                     val params = Bundle()
-                    params.putString(EVENT_PARAM_CURRENCY, "USD")
-                    CoreAds.instance.dispatchAdPaid(adValue)
+                    params.putString(EVENT_PARAM_CURRENCY, adValue.currencyCode)
                     CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
+
+                    val loadedAdapterResponseInfo= nativeAd.responseInfo?.loadedAdapterResponseInfo
+                    CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
                 }
 
                 _nativeAd = nativeAd
