@@ -147,12 +147,7 @@ class AdapterBannerAds(
         ads!!.onPaidEventListener = OnPaidEventListener { adValue ->
             logEvent("Paid")
 
-            val value = (adValue.valueMicros / 1000000.0)
-            Timber.tag("BannerAdmob").i("$adId onPaidEvent -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
-            val params = Bundle()
-            params.putString(EVENT_PARAM_CURRENCY, adValue.currencyCode)
-            CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
-
+            Timber.tag("BannerAdmob").i("$adId onPaidEvent -> ${adValue.valueMicros} - ${adValue.currencyCode}")
             val loadedAdapterResponseInfo = ads?.responseInfo?.loadedAdapterResponseInfo
             CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
         }
@@ -338,12 +333,7 @@ class AdapterBannerAds(
         ads!!.onPaidEventListener = OnPaidEventListener { adValue ->
             logEvent("PaidBackupId")
 
-            val value = (adValue.valueMicros / 1000000.0)
-            Timber.tag("BannerAdmob").i("$adId onPaidEventBackupId -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
-            val params = Bundle()
-            params.putString(EVENT_PARAM_CURRENCY, adValue.currencyCode)
-            CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
-
+            Timber.tag("BannerAdmob").i("$adId onPaidEventBackupId -> ${adValue.valueMicros} - ${adValue.currencyCode}")
             val loadedAdapterResponseInfo = ads?.responseInfo?.loadedAdapterResponseInfo
             CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
         }

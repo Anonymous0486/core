@@ -1516,10 +1516,20 @@ class CoreAds private constructor(
             Timber.tag(TAG).w(e, "adPaidListener failed")
         }
     }
+
     fun logFbEvent(event: String, value: Double, param: Bundle? = null) {
         if (event.isBlank()) return
         try {
             fbLogger.logEvent(event, value, param)
+        } catch (e: Exception) {
+            Timber.tag(FB_SDK_TAG).w(e, "logFbEvent($event) failed: Facebook SDK not initialized?")
+        }
+    }
+
+    fun logFbEvent(event: String, param: Bundle? = null) {
+        if (event.isBlank()) return
+        try {
+            fbLogger.logEvent(event, param)
         } catch (e: Exception) {
             Timber.tag(FB_SDK_TAG).w(e, "logFbEvent($event) failed: Facebook SDK not initialized?")
         }

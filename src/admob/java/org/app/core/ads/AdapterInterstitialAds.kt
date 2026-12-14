@@ -190,13 +190,8 @@ class AdapterInterstitialAds(context: Context,
 
     private inner class AdmobPaidEventCallback : OnPaidEventListener{
         override fun onPaidEvent(adValue: AdValue) {
-            val value = (adValue.valueMicros / 1000000.0)
-            Log.i(TAG, "$tag onPaidEvent -> ${adValue.valueMicros} - $value - ${adValue.currencyCode}")
+            Log.i(TAG, "$tag onPaidEvent -> ${adValue.valueMicros} - ${adValue.currencyCode}")
             logEvent("Paid")
-
-            val params = Bundle()
-            params.putString(EVENT_PARAM_CURRENCY, "USD")
-            CoreAds.instance.logFbEvent(EVENT_NAME_AD_IMPRESSION, value, params)
 
             val loadedAdapterResponseInfo= ads?.responseInfo?.loadedAdapterResponseInfo
             CoreAds.instance.dispatchAdPaid(adValue, loadedAdapterResponseInfo?.adSourceName ?: "")
